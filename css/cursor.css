@@ -1,0 +1,85 @@
+/* ============================================
+   RIDE FOR ROOTS — Custom Cursor
+   ============================================ */
+* { cursor: none !important; }
+
+@media (pointer: coarse) {
+  * { cursor: auto !important; }
+  .custom-cursor { display: none !important; }
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--c-gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, opacity 0.2s;
+  top: 0; left: 0;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 30px; height: 30px;
+  border: 1px solid rgba(200, 151, 58, 0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  top: 0; left: 0;
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+.custom-cursor.hover .cursor-dot {
+  width: 10px;
+  height: 10px;
+  opacity: 0.8;
+}
+
+.custom-cursor.hover .cursor-ring {
+  width: 50px;
+  height: 50px;
+  border-color: rgba(200, 151, 58, 0.8);
+}
+
+/* Mobile nav overlay */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 8, 0.97);
+  backdrop-filter: blur(20px);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.mobile-nav.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-nav nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  text-align: center;
+}
+
+.mobile-nav a {
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.85);
+  transition: color 0.3s;
+}
+
+.mobile-nav a:hover { color: var(--c-gold); }

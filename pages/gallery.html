@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Ride for Roots</title>
+  <meta name="description" content="Photo gallery from Ride for Roots — cycling, trail running, wellness, and night music in Myagdi, Nepal." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/cursor.css" />
+  <style>
+    /* Extra gallery-page specific styles */
+    .gallery-item:nth-child(1)  .gallery-item-bg { background: linear-gradient(rgba(10,14,10,0.12),rgba(10,14,10,0.12)), url("https://images.pexels.com/photos/33874842/pexels-photo-33874842.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 3/4; }
+    .gallery-item:nth-child(2)  .gallery-item-bg { background: linear-gradient(rgba(16,12,8,0.12),rgba(16,12,8,0.12)), url("https://images.pexels.com/photos/16666147/pexels-photo-16666147.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 4/3; }
+    .gallery-item:nth-child(3)  .gallery-item-bg { background: linear-gradient(rgba(10,10,16,0.16),rgba(10,10,16,0.16)), url("https://images.pexels.com/photos/13608704/pexels-photo-13608704.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 1/1; }
+    .gallery-item:nth-child(4)  .gallery-item-bg { background: linear-gradient(rgba(12,12,10,0.12),rgba(12,12,10,0.12)), url("https://images.pexels.com/photos/30932855/pexels-photo-30932855.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 2/3; }
+    .gallery-item:nth-child(5)  .gallery-item-bg { background: linear-gradient(rgba(10,14,10,0.12),rgba(10,14,10,0.12)), url("https://images.pexels.com/photos/18035628/pexels-photo-18035628.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover no-repeat; aspect-ratio: 16/9; }
+    .gallery-item:nth-child(6)  .gallery-item-bg { background: linear-gradient(rgba(10,12,18,0.16),rgba(10,12,18,0.16)), url("https://images.pexels.com/photos/7363321/pexels-photo-7363321.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 3/4; }
+    .gallery-item:nth-child(7)  .gallery-item-bg { background: linear-gradient(rgba(10,14,10,0.12),rgba(10,14,10,0.12)), url("https://images.pexels.com/photos/10721345/pexels-photo-10721345.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 4/3; }
+    .gallery-item:nth-child(8)  .gallery-item-bg { background: linear-gradient(rgba(10,10,16,0.16),rgba(10,10,16,0.16)), url("https://images.pexels.com/photos/11048061/pexels-photo-11048061.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 1/1; }
+    .gallery-item:nth-child(9)  .gallery-item-bg { background: linear-gradient(rgba(16,12,8,0.12),rgba(16,12,8,0.12)), url("https://images.pexels.com/photos/18774294/pexels-photo-18774294.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 3/4; }
+    .gallery-item:nth-child(10) .gallery-item-bg { background: linear-gradient(rgba(10,14,12,0.12),rgba(10,14,12,0.12)), url("https://images.pexels.com/photos/15501252/pexels-photo-15501252.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 4/3; }
+    .gallery-item:nth-child(11) .gallery-item-bg { background: linear-gradient(rgba(12,12,10,0.12),rgba(12,12,10,0.12)), url("https://images.pexels.com/photos/33874842/pexels-photo-33874842.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover no-repeat; aspect-ratio: 16/9; }
+    .gallery-item:nth-child(12) .gallery-item-bg { background: linear-gradient(rgba(10,10,18,0.16),rgba(10,10,18,0.16)), url("https://images.pexels.com/photos/12360591/pexels-photo-12360591.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 2/3; }
+    .gallery-item:nth-child(13) .gallery-item-bg { background: linear-gradient(rgba(10,14,10,0.12),rgba(10,14,10,0.12)), url("https://images.pexels.com/photos/13608704/pexels-photo-13608704.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 1/1; }
+    .gallery-item:nth-child(14) .gallery-item-bg { background: linear-gradient(rgba(16,12,8,0.12),rgba(16,12,8,0.12)), url("https://images.pexels.com/photos/23915432/pexels-photo-23915432.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 3/4; }
+    .gallery-item:nth-child(15) .gallery-item-bg { background: linear-gradient(rgba(10,10,16,0.16),rgba(10,10,16,0.16)), url("https://images.pexels.com/photos/31952546/pexels-photo-31952546.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat; aspect-ratio: 4/3; }
+
+    .gallery-item-bg {
+      width: 100%;
+      display: block;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      cursor: pointer;
+    }
+
+    .gallery-item-bg { transition: transform 0.7s var(--ease-smooth); }
+    .gallery-item:hover .gallery-item-bg { transform: scale(1.06); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,8,0.5);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    /* Lightbox specific */
+    .lightbox-img-bg {
+      width: 100%;
+      height: 600px;
+      border-radius: 4px;
+    }
+
+    .gallery-label-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(10,10,8,0.8) 0%, transparent 100%);
+      padding: 1.25rem;
+      transform: translateY(100%);
+      transition: transform 0.4s var(--ease-smooth);
+    }
+
+    .gallery-item:hover .gallery-label-overlay { transform: translateY(0); }
+
+    .gallery-label-text {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .gallery-label-cat {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+      margin-top: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= NAV ======= -->
+  <nav class="nav" id="nav">
+    <a href="../index.html" class="nav-logo">RIDE <span>FOR</span> ROOTS</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="event.html">The Event</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="../index.html#about">Our Story</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="event.html#register" class="nav-cta">Register Now</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ======= PAGE HERO ======= -->
+  <header class="page-hero">
+    <div class="page-hero-bg" style="background:linear-gradient(rgba(10,10,14,0.3),rgba(10,10,14,0.3)),url('https://images.pexels.com/photos/11048061/pexels-photo-11048061.jpeg?auto=compress&cs=tinysrgb&w=1800') center/cover no-repeat;"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="section-label">Memory Archive · 2022–2024</p>
+      <h1 class="page-hero-title">GALLERY</h1>
+    </div>
+  </header>
+
+  <!-- ======= GALLERY ======= -->
+  <main class="gallery-layout">
+
+    <!-- Year selector -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;">
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ride">Cycling</button>
+        <button class="filter-btn" data-filter="run">Trail Run</button>
+        <button class="filter-btn" data-filter="wellness">Wellness</button>
+        <button class="filter-btn" data-filter="music">Night Music</button>
+        <button class="filter-btn" data-filter="people">People</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;">
+        <button class="filter-btn" onclick="document.querySelector('.gallery-masonry').style.columns='2'" title="2 columns">⊞ 2</button>
+        <button class="filter-btn" onclick="document.querySelector('.gallery-masonry').style.columns='3'" title="3 columns">⊟ 3</button>
+        <button class="filter-btn" onclick="document.querySelector('.gallery-masonry').style.columns='4'" title="4 columns">⊞ 4</button>
+      </div>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="gallery-masonry">
+
+      <div class="gallery-item" data-cat="ride" data-idx="0">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Sunrise Descent · Day 1</p>
+          <p class="gallery-label-cat">Cycling · 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="people" data-idx="1">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Village Smiles · Tatopani</p>
+          <p class="gallery-label-cat">People · 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="music" data-idx="2">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Night Stage · Opening</p>
+          <p class="gallery-label-cat">Music · 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="run" data-idx="3">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Trail Runner · 21K Route</p>
+          <p class="gallery-label-cat">Running · 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="ride" data-idx="4">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Mountain View Plateau</p>
+          <p class="gallery-label-cat">Cycling · 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="wellness" data-idx="5">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Sound Healing · Riverside</p>
+          <p class="gallery-label-cat">Wellness · 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="people" data-idx="6">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Local Guide · Bikram</p>
+          <p class="gallery-label-cat">People · 2023</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="music" data-idx="7">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Campfire Gathering</p>
+          <p class="gallery-label-cat">Music · 2023</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="run" data-idx="8">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Forest Trail · 5K Mark</p>
+          <p class="gallery-label-cat">Running · 2023</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="wellness" data-idx="9">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Sunrise Yoga · Annapurna</p>
+          <p class="gallery-label-cat">Wellness · 2023</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="ride" data-idx="10">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Pack Descent · Rhododendron Forest</p>
+          <p class="gallery-label-cat">Cycling · 2022</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="people" data-idx="11">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Dal Bhat Break · Village Host</p>
+          <p class="gallery-label-cat">People · 2022</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="music" data-idx="12">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Folk Night · First Edition</p>
+          <p class="gallery-label-cat">Music · 2022</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="run" data-idx="13">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Finish Line · Beni Stadium</p>
+          <p class="gallery-label-cat">Running · 2022</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="wellness" data-idx="14">
+        <div class="gallery-item-bg"></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-expand-icon">+</div>
+        </div>
+        <div class="gallery-label-overlay">
+          <p class="gallery-label-text">Meditation Circle · Sunrise</p>
+          <p class="gallery-label-cat">Wellness · 2022</p>
+        </div>
+      </div>
+
+    </div><!-- /masonry -->
+  </main>
+
+  <!-- ======= LIGHTBOX ======= -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+        Close
+      </button>
+      <div class="lightbox-img-bg" id="lightboxBg"></div>
+      <p id="lightboxCaption" style="margin-top:1rem;font-size:0.8rem;color:rgba(255,255,255,0.5);letter-spacing:0.1em;"></p>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </button>
+      <button class="lightbox-nav lightbox-next" aria-label="Next">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo">RIDE <span>FOR</span> ROOTS</a>
+          <p>An annual pilgrimage through the Himalayan valleys of Myagdi — where movement meets meaning.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Event</h4>
+          <ul>
+            <li><a href="event.html">2025 Edition</a></li>
+            <li><a href="event.html#schedule">Schedule</a></li>
+            <li><a href="event.html#register">Register</a></li>
+            <li><a href="event.html#shuttle">Shuttle</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#ride">Cycling</a></li>
+            <li><a href="../index.html#run">Trail Run</a></li>
+            <li><a href="../index.html#wellness">Wellness</a></li>
+            <li><a href="../index.html#music">Night Music</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="../index.html#about">Our Story</a></li>
+            <li><a href="../index.html#contact">Newsletter</a></li>
+            <li><a href="mailto:hello@rideforroots.com">hello@rideforroots.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Ride for Roots · Myagdi, Nepal</span>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Enhanced lightbox for gallery page
+    const items = document.querySelectorAll('.gallery-item');
+    const lb = document.getElementById('lightbox');
+    const lbBg = document.getElementById('lightboxBg');
+    const lbCaption = document.getElementById('lightboxCaption');
+    let cur = 0;
+
+    function openLb(i) {
+      cur = i;
+      const item = items[i];
+      const bg = item.querySelector('.gallery-item-bg');
+      const labelText = item.querySelector('.gallery-label-text')?.textContent || '';
+      const labelCat = item.querySelector('.gallery-label-cat')?.textContent || '';
+      lbBg.style.cssText = window.getComputedStyle(bg).cssText;
+      lbBg.style.height = '600px';
+      lbBg.style.borderRadius = '4px';
+      lbCaption.textContent = `${labelText} · ${labelCat}`;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    items.forEach((item, i) => item.addEventListener('click', () => openLb(i)));
+
+    lb.querySelector('.lightbox-close').addEventListener('click', () => {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    lb.querySelector('.lightbox-prev').addEventListener('click', () => {
+      cur = (cur - 1 + items.length) % items.length;
+      openLb(cur);
+    });
+
+    lb.querySelector('.lightbox-next').addEventListener('click', () => {
+      cur = (cur + 1) % items.length;
+      openLb(cur);
+    });
+
+    lb.addEventListener('click', e => {
+      if (e.target === lb) { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') { lb.classList.remove('open'); document.body.style.overflow = ''; }
+      if (e.key === 'ArrowLeft') { cur = (cur - 1 + items.length) % items.length; openLb(cur); }
+      if (e.key === 'ArrowRight') { cur = (cur + 1) % items.length; openLb(cur); }
+    });
+  </script>
+</body>
+</html>
