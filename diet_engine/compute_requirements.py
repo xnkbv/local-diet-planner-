@@ -6,12 +6,6 @@ ACTIVITY_MULTIPLIERS = {
     "active": 1.55,
 }
 
-GOAL_ADJUSTMENTS = {
-    "lose": -400,
-    "maintain": 0,
-    "gain": 300,
-}
-
 HEALTH_CONSTRAINTS = {
     "diabetic": {"carb_max_pct": 0.40, "gi_max": 55, "fiber_min": 35},
     "pre_diabetic": {"carb_max_pct": 0.45, "gi_max": 60, "fiber_min": 30},
@@ -123,7 +117,6 @@ def compute_requirements(profile: dict) -> dict:
     age = profile["age"]
     weight = profile["weight_kg"]
     height = profile["height_cm"]
-    goal = profile["goal"].lower()
     activity = profile["activity_level"].lower()
     bmi, bmi_category = classify_bmi(weight, height)
 
@@ -134,17 +127,17 @@ def compute_requirements(profile: dict) -> dict:
     tdee = round(bmr * ACTIVITY_MULTIPLIERS[activity], 1)
     health_constraints = build_health_constraints(profile)
 
-    calorie_target = tdee + GOAL_ADJUSTMENTS[goal]
+    calorie_target = tdee + _bmi_calorie_adjustment(bmi_category)
     calorie_target *= float(health_constraints.get("calorie_boost", 1.0))
     calorie_target += float(health_constraints.get("calorie_add", 0))
     calorie_target = max(round(calorie_target, 1), 1200)
 
-    protein_min = round((1.6 if goal == "maintain" else 2.0) * weight, 1)
+    protein_min = round((1.8 if bmi_category in {"Underweight", "Obese"} else 1.6) * weight, 1)
     fat_min = round((0.25 * calorie_target) / 9, 1)
     carb_max_pct = float(health_constraints.get("carb_max_pct", 0.55))
     carb_max = round((carb_max_pct * calorie_target) / 4, 1)
 
-    caution = _build_caution(bmi_category, bmi, goal)
+    caution = _build_caution(bmi_category, bmi)
     note = _build_profile_note(profile)
     return {
         "bmi": bmi,
@@ -188,15 +181,25 @@ def _profile_condition_keys(profile: dict) -> list[str]:
     return keys
 
 
-def _build_caution(bmi_category: str, bmi: float, goal: str) -> str:
+def _build_caution(bmi_category: str, bmi: float) -> str:
     opening = f"BMI: {bmi} ({bmi_category})."
     if bmi_category == "Underweight":
-        return f"{opening} Gaining or maintaining is usually safer than an aggressive calorie deficit."
+        return f"{opening} The plan gently supports healthier weight restoration and overall wellbeing."
     if bmi_category == "Overweight":
-        return f"{opening} A moderate deficit can fit this profile if your goal is lose."
+        return f"{opening} The plan gently moderates calories to support BMI stability and overall wellbeing."
     if bmi_category == "Obese":
-        return f"{opening} Consider clinical supervision for long-term medical nutrition therapy."
-    return f"{opening} Weight is in the normal range, so goals should stay moderate and sustainable."
+        return f"{opening} The plan supports safer intake quality, but clinical supervision is still worth considering."
+    return f"{opening} Weight is in the normal range, so the plan focuses on maintenance and wellbeing."
+
+
+def _bmi_calorie_adjustment(bmi_category: str) -> int:
+    if bmi_category == "Underweight":
+        return 250
+    if bmi_category == "Overweight":
+        return -200
+    if bmi_category == "Obese":
+        return -300
+    return 0
 
 
 def _build_profile_note(profile: dict) -> str:

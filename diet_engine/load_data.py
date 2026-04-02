@@ -61,6 +61,35 @@ RECOMMENDED_COUNTS = {
     "Spice": 2,
 }
 
+CONDITION_FOOD_RULES = {
+    "diabetic": {
+        "exclude": {"White Rice", "Pumpkin / Farsi"},
+        "deprioritize": {"Potato", "Beaten Rice / Chiura", "Watermelon / Tarbuja"},
+    },
+    "pre_diabetic": {
+        "deprioritize": {"White Rice", "Beaten Rice / Chiura", "Potato"},
+    },
+    "high_chol": {
+        "exclude": {"Ghee", "Coconut Oil"},
+        "deprioritize": {"Paneer", "Buffalo Meat"},
+    },
+    "borderline": {
+        "deprioritize": {"Ghee", "Paneer", "Coconut Oil"},
+    },
+    "hypertension": {
+        "deprioritize": {"Ghee"},
+    },
+    "hypothyroid": {
+        "deprioritize": {"Cabbage / Bandakopi", "Cauliflower / Cauli", "Mustard Greens / Rayo"},
+    },
+    "menstruation": {
+        "deprioritize": {"White Rice"},
+    },
+    "pregnancy": {
+        "exclude": {"Coconut Oil"},
+    },
+}
+
 
 def build_default_food_dataset() -> pd.DataFrame:
     df = pd.read_csv(DATA_PATH)
@@ -112,6 +141,7 @@ def filter_available_foods(
 def recommend_foods(
     df: pd.DataFrame,
     allergies: list[str],
+    profile: dict,
     requirements: dict,
 ) -> tuple[dict[str, list[str]], pd.DataFrame]:
     effective_allergies = [] if "None" in allergies else allergies
@@ -119,9 +149,12 @@ def recommend_foods(
     for allergy in effective_allergies:
         excluded_foods.update(ALLERGY_EXCLUSIONS.get(allergy, set()))
 
+    profile_rules = build_profile_food_rules(profile)
+    excluded_foods.update(profile_rules["exclude"])
+
     candidate_df = df[~df["Food"].isin(excluded_foods)].copy()
     candidate_df["RecommendationScore"] = candidate_df.apply(
-        lambda row: _recommendation_score(row, requirements),
+        lambda row: _recommendation_score(row, requirements, profile_rules["deprioritize"]),
         axis=1,
     )
 
@@ -137,7 +170,30 @@ def recommend_foods(
     return selections, recommended_df
 
 
-def _recommendation_score(row: pd.Series, requirements: dict) -> float:
+def build_profile_food_rules(profile: dict) -> dict[str, set[str]]:
+    rules = {"exclude": set(), "deprioritize": set()}
+    if profile.get("blood_sugar") == "diabetic":
+        _merge_rules(rules, CONDITION_FOOD_RULES["diabetic"])
+    elif profile.get("blood_sugar") == "pre_diabetic":
+        _merge_rules(rules, CONDITION_FOOD_RULES["pre_diabetic"])
+
+    if profile.get("cholesterol") == "high_chol":
+        _merge_rules(rules, CONDITION_FOOD_RULES["high_chol"])
+    elif profile.get("cholesterol") == "borderline":
+        _merge_rules(rules, CONDITION_FOOD_RULES["borderline"])
+
+    if profile.get("blood_pressure") == "hypertension":
+        _merge_rules(rules, CONDITION_FOOD_RULES["hypertension"])
+    if profile.get("thyroid") == "hypothyroid":
+        _merge_rules(rules, CONDITION_FOOD_RULES["hypothyroid"])
+    if profile.get("cycle_phase") == "menstruation":
+        _merge_rules(rules, CONDITION_FOOD_RULES["menstruation"])
+    if profile.get("reproductive_state") == "pregnancy":
+        _merge_rules(rules, CONDITION_FOOD_RULES["pregnancy"])
+    return rules
+
+
+def _recommendation_score(row: pd.Series, requirements: dict, deprioritized_foods: set[str]) -> float:
     weights = requirements["weights"]
     targets = requirements["nutrient_targets"]
     score = 0.0
@@ -162,4 +218,11 @@ def _recommendation_score(row: pd.Series, requirements: dict) -> float:
             score -= float(row["SaturatedFat"])
     if requirements.get("sodium_max") is not None and float(row["Sodium"]) > float(requirements["sodium_max"]) / 4:
         score -= float(row["Sodium"]) / 200
+    if row["Food"] in deprioritized_foods:
+        score -= 3.0
     return score
+
+
+def _merge_rules(target: dict[str, set[str]], source: dict[str, set[str]]) -> None:
+    target["exclude"].update(source.get("exclude", set()))
+    target["deprioritize"].update(source.get("deprioritize", set()))

@@ -62,14 +62,17 @@ def build_avoid_and_recommendations(profile: dict, available_foods: pd.DataFrame
     foods = available_foods.set_index("Food") if not available_foods.empty else pd.DataFrame()
 
     if profile.get("blood_sugar") == "diabetic":
-        avoid.extend(_food_reason_lines(foods, ["White Rice", "Potato", "Pumpkin / Farsi"], "limit because diabetes needs lower-GI, higher-fiber carbohydrate choices"))
+        avoid.extend(_food_reason_lines(foods, ["Potato"], "limit because diabetes needs lower-GI, higher-fiber carbohydrate choices"))
+        avoid.append("White Rice and Pumpkin / Farsi are screened out from auto-recommended plans for diabetic profiles.")
         recommend.extend(_food_reason_lines(foods, ["Brown Rice", "Barley", "Green Moong / Moong Dal", "Chickpeas / Chana"], "prefer because they support steadier blood sugar control"))
     elif profile.get("blood_sugar") == "pre_diabetic":
         avoid.extend(_food_reason_lines(foods, ["White Rice", "Beaten Rice / Chiura"], "keep moderate because pre-diabetic settings tighten glycemic load"))
         recommend.extend(_food_reason_lines(foods, ["Brown Rice", "Buckwheat / Fapar", "Red Lentils / Masoor"], "are better carbohydrate picks here"))
 
     if profile.get("cholesterol") in {"borderline", "high_chol"}:
-        avoid.extend(_food_reason_lines(foods, ["Ghee", "Paneer", "Coconut Oil"], "limit because saturated fat is more restricted in this profile"))
+        avoid.extend(_food_reason_lines(foods, ["Paneer"], "limit because saturated fat is more restricted in this profile"))
+        if profile.get("cholesterol") == "high_chol":
+            avoid.append("Ghee and Coconut Oil are screened out from auto-recommended plans for high-cholesterol profiles.")
         recommend.extend(_food_reason_lines(foods, ["Walnuts", "Flaxseeds / Aalsi", "Rohu Fish", "Catfish / Mahaseer"], "are better fats for cholesterol-conscious planning"))
 
     if profile.get("blood_pressure") == "hypertension":
@@ -105,6 +108,53 @@ def build_avoid_and_recommendations(profile: dict, available_foods: pd.DataFrame
     avoid = list(dict.fromkeys(avoid))
     recommend = [line for line in list(dict.fromkeys(recommend)) if line not in avoid]
     return avoid, recommend
+
+
+def build_food_guidance_buckets(profile: dict, available_foods: pd.DataFrame) -> dict[str, list[str]]:
+    foods = available_foods.set_index("Food") if not available_foods.empty else pd.DataFrame()
+    hard_avoid = []
+    limit = []
+    occasionally = []
+
+    if profile.get("blood_sugar") == "diabetic":
+        hard_avoid.extend(_food_reason_lines(foods, ["White Rice", "Pumpkin / Farsi"], "hard avoid in auto mode because blood sugar control is the priority"))
+        hard_avoid.append("White Rice and Pumpkin / Farsi are treated as hard-avoid items for diabetic auto-generated plans.")
+        limit.extend(_food_reason_lines(foods, ["Potato", "Beaten Rice / Chiura", "Watermelon / Tarbuja"], "keep limited because they can still push glycemic load up"))
+        limit.append("Potato, Beaten Rice / Chiura, and Watermelon / Tarbuja fall into the limit bucket for diabetic planning.")
+    elif profile.get("blood_sugar") == "pre_diabetic":
+        limit.extend(_food_reason_lines(foods, ["White Rice", "Beaten Rice / Chiura", "Potato"], "keep limited because this profile benefits from steadier glucose control"))
+        limit.append("White Rice, Beaten Rice / Chiura, and Potato are kept in the limit bucket for pre-diabetic planning.")
+
+    if profile.get("cholesterol") == "high_chol":
+        hard_avoid.extend(_food_reason_lines(foods, ["Ghee", "Coconut Oil"], "hard avoid in auto mode because saturated fat is strongly restricted"))
+        hard_avoid.append("Ghee and Coconut Oil are treated as hard-avoid items for high-cholesterol auto-generated plans.")
+        limit.extend(_food_reason_lines(foods, ["Paneer", "Buffalo Meat"], "keep limited because they are richer in saturated fat"))
+        limit.append("Paneer and Buffalo Meat are kept in the limit bucket for high-cholesterol planning.")
+    elif profile.get("cholesterol") == "borderline":
+        limit.extend(_food_reason_lines(foods, ["Ghee", "Paneer", "Coconut Oil"], "keep limited because this profile should still be conservative with saturated fat"))
+        limit.append("Ghee, Paneer, and Coconut Oil are kept in the limit bucket for borderline cholesterol planning.")
+
+    if profile.get("thyroid") == "hypothyroid":
+        occasionally.extend(_food_reason_lines(foods, ["Cabbage / Bandakopi", "Cauliflower / Cauli", "Mustard Greens / Rayo"], "use occasionally and avoid over-relying on them raw"))
+        occasionally.append("Raw Cabbage / Bandakopi, Cauliflower / Cauli, and Mustard Greens / Rayo fit the occasionally bucket for hypothyroid planning.")
+
+    if profile.get("cycle_phase") == "menstruation":
+        occasionally.extend(_food_reason_lines(foods, ["White Rice"], "use occasionally because iron and magnesium-supporting foods are more useful in this phase"))
+        occasionally.append("White Rice fits the occasionally bucket during menstruation because iron-rich choices matter more.")
+
+    if profile.get("reproductive_state") == "pregnancy":
+        hard_avoid.extend(_food_reason_lines(foods, ["Coconut Oil"], "hard avoid in auto mode because better fat choices are available"))
+        hard_avoid.append("Coconut Oil is treated as a hard-avoid item in pregnancy-focused auto-generated plans.")
+
+    if profile.get("allergies"):
+        for allergy in profile["allergies"]:
+            hard_avoid.append(f"Foods tied to your {allergy.lower()} allergy setting should be treated as hard avoid items.")
+
+    return {
+        "Hard Avoid": list(dict.fromkeys(hard_avoid)),
+        "Limit": list(dict.fromkeys(limit)),
+        "Occasionally": list(dict.fromkeys(occasionally)),
+    }
 
 
 def build_export_frames(solution_df: pd.DataFrame, meal_plan: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:

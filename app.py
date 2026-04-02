@@ -6,6 +6,7 @@ import streamlit as st
 from diet_engine import (
     build_avoid_and_recommendations,
     build_export_frames,
+    build_food_guidance_buckets,
     build_health_notes,
     build_lp_model,
     build_nutrition_summary,
@@ -20,6 +21,7 @@ from diet_engine import (
     summarize_totals,
 )
 from diet_engine.load_data import DATA_PATH, DEFAULT_SELECTIONS, FOOD_CATEGORY_ORDER
+from diet_engine.load_data import build_profile_food_rules
 
 st.set_page_config(page_title="NutriNepal", page_icon="NN", layout="wide")
 
@@ -41,7 +43,6 @@ def normalize_profile(raw: dict) -> dict:
         "blood_pressure": {"Normal": "normal", "Low": "hypotension", "High": "hypertension"}[raw["blood_pressure"]],
         "cholesterol": {"Normal": "normal", "Borderline": "borderline", "High": "high_chol"}[raw["cholesterol"]],
         "thyroid": {"Normal": "normal", "Hypothyroid": "hypothyroid", "Hyperthyroid": "hyperthyroid"}[raw["thyroid"]],
-        "goal": raw["goal"].lower(),
         "activity_level": raw["activity_level"].lower(),
         "mental_state": {"None": None, "Stress": "stress", "Low Energy": "low_energy", "Low Mood": "low_mood"}[raw["mental_state"]],
         "allergies": allergies,
@@ -81,7 +82,6 @@ def build_active_condition_summary(profile: dict) -> list[str]:
         items.append(f"Mental state: {profile['mental_state'].replace('_', ' ').title()}")
     if profile.get("allergies"):
         items.append("Allergies: " + ", ".join(profile["allergies"]))
-    items.append(f"Goal: {profile['goal'].title()}")
     items.append(f"Activity: {profile['activity_level'].title()}")
     return items
 
@@ -216,8 +216,7 @@ with st.sidebar:
     cholesterol = st.selectbox("Cholesterol", ["Normal", "Borderline", "High"])
     thyroid = st.selectbox("Thyroid", ["Normal", "Hypothyroid", "Hyperthyroid"])
 
-    st.markdown("### GOAL & LIFESTYLE")
-    goal = st.selectbox("Goal", ["Lose", "Maintain", "Gain"])
+    st.markdown("### LIFESTYLE")
     activity_level = st.selectbox("Activity Level", ["Sedentary", "Light", "Active"])
     mental_state = st.selectbox("Mental State", ["None", "Stress", "Low Energy", "Low Mood"])
     allergies = st.multiselect("Allergies", ["Dairy", "Gluten", "Nuts", "Eggs", "None"], default=["None"])
@@ -245,7 +244,6 @@ profile = normalize_profile(
         "blood_pressure": blood_pressure,
         "cholesterol": cholesterol,
         "thyroid": thyroid,
-        "goal": goal,
         "activity_level": activity_level,
         "mental_state": mental_state,
         "allergies": allergies,
@@ -256,7 +254,7 @@ if generate:
     requirements = compute_requirements(profile)
     used_selections = selections
     if plan_mode == "Generate Diet Plan":
-        used_selections, available_foods = recommend_foods(food_df, profile["allergies"], requirements)
+        used_selections, available_foods = recommend_foods(food_df, profile["allergies"], profile, requirements)
         missing = []
     else:
         available_foods, missing = filter_available_foods(food_df, selections, profile["allergies"])
@@ -272,6 +270,8 @@ if generate:
             summary_df = build_nutrition_summary(totals, requirements)
             notes = build_health_notes(profile, requirements, solution_df)
             avoid_foods, better_choices = build_avoid_and_recommendations(profile, available_foods)
+            guidance_buckets = build_food_guidance_buckets(profile, available_foods)
+            profile_rules = build_profile_food_rules(profile)
             ingredient_export, meal_export = build_export_frames(solution_df, meal_plan)
         except RuntimeError as exc:
             st.error(str(exc))
@@ -293,6 +293,23 @@ if generate:
                     chosen = used_selections.get(category, [])
                     if chosen:
                         st.write(f"- {category}: {', '.join(chosen)}")
+                bucket_columns = st.columns(3)
+                for column, bucket_name in zip(bucket_columns, ["Hard Avoid", "Limit", "Occasionally"]):
+                    with column:
+                        st.markdown(f"### {bucket_name.upper()}")
+                        bucket_lines = guidance_buckets[bucket_name]
+                        if bucket_lines:
+                            for line in bucket_lines:
+                                st.write(f"- {line}")
+                        else:
+                            st.write(f"- No {bucket_name.lower()} items were triggered for this auto-generated plan.")
+            elif profile_rules["exclude"] or profile_rules["deprioritize"]:
+                selected_foods = set()
+                for items in selections.values():
+                    selected_foods.update(items)
+                risky_selected = sorted((selected_foods & profile_rules["exclude"]) | (selected_foods & profile_rules["deprioritize"]))
+                if risky_selected:
+                    st.warning("These selected foods are not ideal for the current condition profile: " + ", ".join(risky_selected))
 
             render_meal_section("Breakfast", meal_plan["Breakfast"], meal_ingredients["Breakfast"], "7:00 - 8:30 AM")
             render_meal_section("Lunch", meal_plan["Lunch"], meal_ingredients["Lunch"], "12:30 - 1:30 PM")
