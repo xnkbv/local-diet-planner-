@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (heroBg) {
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
-      heroBg.style.transform = `scale(1.05) translateY(${y * 0.3}px)`;
+      heroBg.style.transform = `scale(1.02) translateY(${y * 0.14}px)`;
     }, { passive: true });
   }
 
@@ -178,13 +178,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- HERO TILT (subtle mouse parallax) ----
   const heroContent = document.querySelector('.hero-content');
-  const heroMountains = document.querySelector('.hero-mountains');
   if (heroContent) {
     document.querySelector('.hero')?.addEventListener('mousemove', e => {
       const x = (e.clientX / window.innerWidth - 0.5) * 12;
       const y = (e.clientY / window.innerHeight - 0.5) * 6;
       heroContent.style.transform = `translate(${x * 0.4}px, ${y * 0.3}px)`;
-      if (heroMountains) heroMountains.style.transform = `translateX(${x * 0.8}px)`;
     });
   }
 
@@ -235,34 +233,6 @@ document.addEventListener('DOMContentLoaded', () => {
     hamburger.addEventListener('click', () => {
       mobileNav.classList.toggle('open');
       document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
-    });
-  }
-
-  // ---- CURSOR CUSTOM (desktop only) ----
-  if (window.innerWidth > 1024) {
-    const cursor = document.createElement('div');
-    cursor.className = 'custom-cursor';
-    cursor.innerHTML = '<div class="cursor-dot"></div><div class="cursor-ring"></div>';
-    document.body.appendChild(cursor);
-
-    const dot = cursor.querySelector('.cursor-dot');
-    const ring = cursor.querySelector('.cursor-ring');
-    let cx = 0, cy = 0, rx = 0, ry = 0;
-
-    document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
-
-    function animateCursor() {
-      rx += (cx - rx) * 0.15;
-      ry += (cy - ry) * 0.15;
-      dot.style.transform = `translate(${cx}px, ${cy}px)`;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    document.querySelectorAll('a, button, .mosaic-item, .gallery-item, .year-card').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
     });
   }
 
