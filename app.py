@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from diet_engine import (
+    build_avoid_and_recommendations,
     build_export_frames,
     build_health_notes,
     build_lp_model,
@@ -13,6 +14,7 @@ from diet_engine import (
     filter_available_foods,
     load_food_data,
     map_ingredients_to_dishes,
+    recommend_foods,
     save_food_dataset,
     solve_lp,
     summarize_totals,
@@ -65,6 +67,7 @@ st.markdown(
     <style>
     .stApp {
         background: linear-gradient(180deg, #fff9ef 0%, #f4f7ee 100%);
+        color: #1f2a1f;
     }
     .hero {
         background: rgba(255,255,255,0.78);
@@ -76,6 +79,57 @@ st.markdown(
     }
     .hero h1 { margin: 0; color: #213321; }
     .hero p { margin: 0.5rem 0 0; color: #526552; }
+    h1, h2, h3, h4, h5, h6, p, label, div, span {
+        color: #1f2a1f;
+    }
+    .stMarkdown, .stCaption, .stInfo, .stWarning, .stAlert {
+        color: #1f2a1f;
+    }
+    [data-testid="stDataFrame"] * {
+        color: #1f2a1f !important;
+    }
+    [data-testid="stSidebar"] *,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] div {
+        color: #f5f7f2 !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] *,
+    [data-testid="stSidebar"] [data-baseweb="tag"] *,
+    [data-testid="stSidebar"] [data-baseweb="input"] *,
+    [data-testid="stSidebar"] .stNumberInput *,
+    [data-testid="stSidebar"] .stMultiSelect *,
+    [data-testid="stSidebar"] .stSelectbox *,
+    [data-testid="stSidebar"] .stRadio *,
+    [data-testid="stSidebar"] .stCheckbox * {
+        color: #f5f7f2 !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] > div,
+    [data-testid="stSidebar"] [data-baseweb="input"] > div,
+    [data-testid="stSidebar"] .stNumberInput > div > div,
+    [data-testid="stSidebar"] .stMultiSelect > div > div,
+    [data-testid="stSidebar"] .stSelectbox > div > div {
+        background-color: #0f141c !important;
+        border-color: #233323 !important;
+    }
+    [data-testid="stSidebar"] button[kind="primary"] {
+        color: #10131a !important;
+        font-weight: 700;
+    }
+    div[role="listbox"] *,
+    ul[role="listbox"] *,
+    li[role="option"] *,
+    [data-baseweb="menu"] *,
+    [data-baseweb="popover"] * {
+        color: #f5f7f2 !important;
+    }
+    div[role="listbox"],
+    ul[role="listbox"],
+    [data-baseweb="menu"],
+    [data-baseweb="popover"] {
+        background-color: #0f141c !important;
+    }
     </style>
     <div class="hero">
       <h1>NutriNepal</h1>
@@ -86,11 +140,7 @@ st.markdown(
 )
 
 with st.sidebar:
-    st.markdown("### AVAILABILITY")
-    selections = {}
-    for category in FOOD_CATEGORY_ORDER:
-        options = food_df[food_df["Category"] == category]["Food"].tolist()
-        selections[category] = st.multiselect(category, options=options, default=DEFAULT_SELECTIONS[category])
+    plan_mode = st.radio("Plan Mode", ["Generate Diet Plan", "Customize Diet Plan"])
 
     st.markdown("### PERSONAL PROFILE")
     age = st.number_input("Age", min_value=10, max_value=90, value=30)
@@ -121,7 +171,15 @@ with st.sidebar:
     activity_level = st.selectbox("Activity Level", ["Sedentary", "Light", "Active"])
     mental_state = st.selectbox("Mental State", ["None", "Stress", "Low Energy", "Low Mood"])
     allergies = st.multiselect("Allergies", ["Dairy", "Gluten", "Nuts", "Eggs", "None"], default=["None"])
-    generate = st.button("Generate My Diet Plan", type="primary", use_container_width=True)
+    selections = {category: [] for category in FOOD_CATEGORY_ORDER}
+    if plan_mode == "Customize Diet Plan":
+        st.markdown("### AVAILABILITY")
+        for category in FOOD_CATEGORY_ORDER:
+            options = food_df[food_df["Category"] == category]["Food"].tolist()
+            selections[category] = st.multiselect(category, options=options, default=DEFAULT_SELECTIONS[category])
+    else:
+        st.caption("Profile-based mode uses the full dataset and recommends foods automatically.")
+    generate = st.button(plan_mode, type="primary", use_container_width=True)
 
 profile = normalize_profile(
     {
@@ -145,12 +203,17 @@ profile = normalize_profile(
 )
 
 if generate:
-    available_foods, missing = filter_available_foods(food_df, selections, profile["allergies"])
+    requirements = compute_requirements(profile)
+    used_selections = selections
+    if plan_mode == "Generate Diet Plan":
+        used_selections, available_foods = recommend_foods(food_df, profile["allergies"], requirements)
+        missing = []
+    else:
+        available_foods, missing = filter_available_foods(food_df, selections, profile["allergies"])
     if available_foods.empty:
         st.error("No foods remain after availability and allergy filtering.")
     else:
         try:
-            requirements = compute_requirements(profile)
             model, variables, per_gram = build_lp_model(available_foods, requirements)
             solution_df = solve_lp(model, variables, per_gram)
             totals = summarize_totals(solution_df)
@@ -158,6 +221,7 @@ if generate:
             meal_ingredients = extract_meal_ingredients(meal_plan)
             summary_df = build_nutrition_summary(totals, requirements)
             notes = build_health_notes(profile, requirements, solution_df)
+            avoid_foods, better_choices = build_avoid_and_recommendations(profile, available_foods)
             ingredient_export, meal_export = build_export_frames(solution_df, meal_plan)
         except RuntimeError as exc:
             st.error(str(exc))
@@ -168,6 +232,12 @@ if generate:
                 st.warning(requirements["profile_note"])
             if missing:
                 st.warning("These selected items were not found in the dataset: " + ", ".join(missing))
+            if plan_mode == "Generate Diet Plan":
+                st.markdown("### RECOMMENDED FOODS USED")
+                for category in FOOD_CATEGORY_ORDER:
+                    chosen = used_selections.get(category, [])
+                    if chosen:
+                        st.write(f"- {category}: {', '.join(chosen)}")
 
             render_meal_section("Breakfast", meal_plan["Breakfast"], meal_ingredients["Breakfast"], "7:00 - 8:30 AM")
             render_meal_section("Lunch", meal_plan["Lunch"], meal_ingredients["Lunch"], "12:30 - 1:30 PM")
@@ -179,6 +249,23 @@ if generate:
             st.markdown("### HEALTH NOTES")
             for note in notes:
                 st.write(f"- {note}")
+
+            guidance_columns = st.columns(2)
+            with guidance_columns[0]:
+                st.markdown("### FOODS TO LIMIT / AVOID")
+                if avoid_foods:
+                    for line in avoid_foods:
+                        st.write(f"- {line}")
+                else:
+                    st.write("- No major avoid list was triggered by the current profile.")
+
+            with guidance_columns[1]:
+                st.markdown("### BETTER CHOICES")
+                if better_choices:
+                    for line in better_choices:
+                        st.write(f"- {line}")
+                else:
+                    st.write("- No extra recommendation set was triggered by the current profile.")
 
             dl1, dl2 = st.columns(2)
             dl1.download_button(
@@ -196,4 +283,7 @@ if generate:
                 use_container_width=True,
             )
 else:
-    st.info("Select available foods and your health profile in the sidebar, then generate the plan.")
+    if plan_mode == "Generate Diet Plan":
+        st.info("Enter your health profile and generate the plan. The app will recommend foods automatically.")
+    else:
+        st.info("Select available foods and your health profile in the sidebar, then generate the plan.")

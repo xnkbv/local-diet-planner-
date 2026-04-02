@@ -51,6 +51,16 @@ ALLERGY_EXCLUSIONS = {
     "Eggs": {"Egg"},
 }
 
+RECOMMENDED_COUNTS = {
+    "Staple": 2,
+    "Legume": 2,
+    "Vegetable": 4,
+    "Protein": 3,
+    "Healthy Fat": 2,
+    "Fruit": 3,
+    "Spice": 2,
+}
+
 
 def build_default_food_dataset() -> pd.DataFrame:
     df = pd.read_csv(DATA_PATH)
@@ -97,3 +107,59 @@ def filter_available_foods(
     missing = [food for food in selected_foods if food not in set(df["Food"])]
     available = available[~available["Food"].isin(excluded_foods)].reset_index(drop=True)
     return available, missing
+
+
+def recommend_foods(
+    df: pd.DataFrame,
+    allergies: list[str],
+    requirements: dict,
+) -> tuple[dict[str, list[str]], pd.DataFrame]:
+    effective_allergies = [] if "None" in allergies else allergies
+    excluded_foods = set()
+    for allergy in effective_allergies:
+        excluded_foods.update(ALLERGY_EXCLUSIONS.get(allergy, set()))
+
+    candidate_df = df[~df["Food"].isin(excluded_foods)].copy()
+    candidate_df["RecommendationScore"] = candidate_df.apply(
+        lambda row: _recommendation_score(row, requirements),
+        axis=1,
+    )
+
+    selections: dict[str, list[str]] = {}
+    for category in FOOD_CATEGORY_ORDER:
+        ranked = candidate_df[candidate_df["Category"] == category].sort_values("RecommendationScore", ascending=False)
+        selections[category] = ranked.head(RECOMMENDED_COUNTS[category])["Food"].tolist()
+
+    recommended_foods = []
+    for category in FOOD_CATEGORY_ORDER:
+        recommended_foods.extend(selections[category])
+    recommended_df = candidate_df[candidate_df["Food"].isin(recommended_foods)].copy().reset_index(drop=True)
+    return selections, recommended_df
+
+
+def _recommendation_score(row: pd.Series, requirements: dict) -> float:
+    weights = requirements["weights"]
+    targets = requirements["nutrient_targets"]
+    score = 0.0
+    score += weights["Protein"] * float(row["Protein"]) / max(requirements["protein_min"], 1)
+    score += weights["Fiber"] * float(row["Fiber"]) / max(requirements["fiber_min"], 1)
+    score += weights["Iron"] * float(row["Iron"]) / max(targets["Iron"], 1)
+    score += weights["Magnesium"] * float(row["Magnesium"]) / max(targets["Magnesium"], 1)
+    score += weights["Calcium"] * float(row["Calcium"]) / max(targets["Calcium"], 1)
+    score += weights["Potassium"] * float(row["Potassium"]) / max(targets["Potassium"], 1)
+    score += weights["Zinc"] * float(row["Zinc"]) / max(targets["Zinc"], 1)
+    score += weights["VitC"] * float(row["VitC"]) / max(targets["VitC"], 1)
+    score += weights["VitB6"] * float(row["VitB6"]) / max(targets["VitB6"], 1)
+    score += weights["Omega3"] * float(row["Omega3"]) / max(targets["Omega3"], 1)
+    score += weights["Folate"] * float(row["Folate"]) / max(targets["Folate"], 1)
+    score += weights["Iodine"] * float(row["Iodine"]) / max(targets["Iodine"], 1)
+
+    if requirements.get("gi_max") is not None and float(row["GlycemicIndex"]) > float(requirements["gi_max"]):
+        score -= (float(row["GlycemicIndex"]) - float(requirements["gi_max"])) / 10
+    if requirements.get("satfat_max_pct") is not None:
+        satfat_limit_g = (float(requirements["satfat_max_pct"]) * float(requirements["calorie_target"])) / 9
+        if float(row["SaturatedFat"]) > satfat_limit_g / 10:
+            score -= float(row["SaturatedFat"])
+    if requirements.get("sodium_max") is not None and float(row["Sodium"]) > float(requirements["sodium_max"]) / 4:
+        score -= float(row["Sodium"]) / 200
+    return score

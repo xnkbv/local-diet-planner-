@@ -1,85 +1,85 @@
 Food,Category,Season,Calories,Protein,Carbs,Fat,Fiber,Iron,Magnesium,Calcium,Potassium,Sodium,Zinc,VitC,VitB6,Omega3,Folate,Iodine,GlycemicIndex,SaturatedFat,MealTag,MaxServing_g
-White Rice,Staple,Year-round,365,7.1,80,0.7,1.3,0.8,25,28,115,5,1.1,0,0.16,0.02,8,2,73,0.2,lunch,250
-Brown Rice,Staple,Year-round,357,7.9,76,2.7,3.5,1.5,44,33,223,7,2.0,0,0.30,0.03,20,2,55,0.6,any,220
-Whole Wheat Flour,Staple,Year-round,340,13,72,2.5,10,3.9,138,34,405,5,2.9,0,0.41,0.07,44,3,54,0.4,breakfast,180
-Maize Flour,Staple,Year-round,362,8.1,76,3.9,7.3,2.7,93,7,287,35,2.1,0,0.30,0.04,19,1,70,0.5,dinner,180
-Beaten Rice / Chiura,Staple,Year-round,350,6.8,77,0.6,1.0,1.2,22,18,120,4,0.8,0,0.10,0.01,10,2,72,0.1,breakfast,140
-Millet / Kodo,Staple,Year-round,378,11,73,4.2,8.5,3.9,114,8,195,6,1.7,0,0.38,0.10,40,1,54,0.7,dinner,180
-Buckwheat / Fapar,Staple,Year-round,343,13,72,3.4,10,2.2,231,18,460,1,2.4,0,0.21,0.08,30,1,45,0.7,breakfast,180
-Barley,Staple,Year-round,354,12,73,2.3,17,3.6,133,29,452,12,2.8,0,0.26,0.11,23,2,28,0.5,dinner,180
-Red Lentils / Masoor,Legume,Year-round,352,25,60,1.1,11,7.6,47,35,677,6,3.3,5,0.54,0.10,181,2,21,0.2,lunch,120
-Black Lentils / Kalo Dal,Legume,Year-round,339,24,58,1.1,11,7.6,47,42,983,15,3.4,4,0.46,0.08,216,3,22,0.2,lunch,120
-Chickpeas / Chana,Legume,Year-round,364,19,61,6.0,17,4.3,79,49,875,24,3.4,1,0.54,0.10,172,3,28,0.6,any,120
-Soybean,Legume,Year-round,446,36,30,20,9.3,15,280,277,1797,2,4.9,6,0.38,1.33,375,17,15,2.9,lunch,100
-Black-Eye Peas / Bodi,Legume,Year-round,336,23,60,1.3,11,5.1,53,77,1112,16,3.4,2,0.36,0.08,208,3,33,0.3,lunch,120
-Green Moong / Moong Dal,Legume,Year-round,347,24,63,1.2,16,6.7,189,132,1246,15,2.7,5,0.38,0.08,159,4,25,0.3,lunch,120
-Horse Gram / Gahat,Legume,Year-round,321,22,57,0.5,5.3,7.0,74,287,800,10,2.9,2,0.32,0.04,45,3,29,0.1,lunch,120
-Kidney Beans / Rajma,Legume,Year-round,333,24,60,0.8,15,6.7,140,143,1406,24,2.8,3,0.40,0.05,130,3,29,0.1,lunch,120
-Mixed Sprouted Beans / Kwati,Legume,Year-round,130,9,22,0.7,6.0,3.5,55,40,280,12,1.4,6,0.18,0.04,80,3,26,0.1,lunch,200
-Spinach / Palungo,Vegetable,Year-round,23,2.9,3.6,0.4,2.2,2.7,79,99,558,79,0.5,28,0.20,0.14,194,3,15,0.1,any,250
-Mustard Greens / Rayo,Vegetable,Year-round,27,2.7,4.7,0.4,3.2,1.6,32,115,384,20,0.6,70,0.18,0.12,12,5,15,0.1,any,220
-Fenugreek Leaves / Methi,Vegetable,Year-round,49,4.4,6.0,0.9,3.9,3.2,37,395,770,67,0.9,27,0.32,0.04,57,3,25,0.2,lunch,200
-Potato,Vegetable,Year-round,77,2.0,17,0.1,2.2,0.8,23,12,425,6,0.3,20,0.30,0.01,15,2,78,0.0,any,250
-Sweet Potato / Sakharkhanda,Vegetable,Year-round,86,1.6,20,0.1,3.0,0.6,25,30,337,55,0.3,2.4,0.21,0.01,11,3,63,0.0,any,220
-Tomato,Vegetable,Year-round,18,0.9,3.9,0.2,1.2,0.3,11,10,237,5,0.2,14,0.08,0.00,15,1,30,0.0,any,250
-Cauliflower / Cauli,Vegetable,Year-round,25,1.9,5.0,0.3,2.0,0.4,15,22,299,30,0.3,48,0.18,0.03,57,2,15,0.1,any,220
-Pumpkin / Farsi,Vegetable,Year-round,26,1.0,6.5,0.1,0.5,0.8,12,21,340,1,0.3,9,0.06,0.00,16,1,75,0.0,any,220
-Bitter Gourd / Karela,Vegetable,Year-round,17,1.0,3.7,0.2,2.8,0.4,17,19,296,6,0.8,84,0.04,0.00,72,2,18,0.0,lunch,180
-Radish / Mula,Vegetable,Year-round,16,0.7,3.4,0.1,1.6,0.3,10,25,233,39,0.2,15,0.07,0.02,25,2,15,0.0,any,200
+White Rice,Staple,Year-round,365,7.1,80.0,0.7,1.3,0.8,25,28,115,5,1.1,0.0,0.16,0.02,8,2,73,0.2,lunch,250
+Brown Rice,Staple,Year-round,357,7.9,76.0,2.7,3.5,1.5,44,33,223,7,2.0,0.0,0.3,0.03,20,2,55,0.6,any,220
+Whole Wheat Flour,Staple,Year-round,340,13.0,72.0,2.5,10.0,3.9,138,34,405,5,2.9,0.0,0.41,0.07,44,3,54,0.4,breakfast,180
+Maize Flour,Staple,Year-round,362,8.1,76.0,3.9,7.3,2.7,93,7,287,35,2.1,0.0,0.3,0.04,19,1,70,0.5,dinner,180
+Beaten Rice / Chiura,Staple,Year-round,350,6.8,77.0,0.6,1.0,1.2,22,18,120,4,0.8,0.0,0.1,0.01,10,2,72,0.1,breakfast,140
+Millet / Kodo,Staple,Year-round,378,11.0,73.0,4.2,8.5,3.9,114,8,195,6,1.7,0.0,0.38,0.1,40,1,54,0.7,dinner,180
+Buckwheat / Fapar,Staple,Year-round,343,13.0,72.0,3.4,10.0,2.2,231,18,460,1,2.4,0.0,0.21,0.08,30,1,45,0.7,breakfast,180
+Barley,Staple,Year-round,354,12.0,73.0,2.3,17.0,3.6,133,29,452,12,2.8,0.0,0.26,0.11,23,2,28,0.5,dinner,180
+Red Lentils / Masoor,Legume,Year-round,352,25.0,60.0,1.1,11.0,7.6,47,35,677,6,3.3,5.0,0.54,0.1,181,2,21,0.2,lunch,120
+Black Lentils / Kalo Dal,Legume,Year-round,339,24.0,58.0,1.1,11.0,7.6,47,42,983,15,3.4,4.0,0.46,0.08,216,3,22,0.2,lunch,120
+Chickpeas / Chana,Legume,Year-round,364,19.0,61.0,6.0,17.0,4.3,79,49,875,24,3.4,1.0,0.54,0.1,172,3,28,0.6,any,120
+Soybean,Legume,Year-round,446,36.0,30.0,20.0,9.3,15.0,280,277,1797,2,4.9,6.0,0.38,1.33,375,17,15,2.9,lunch,100
+Black-Eye Peas / Bodi,Legume,Year-round,336,23.0,60.0,1.3,11.0,5.1,53,77,1112,16,3.4,2.0,0.36,0.08,208,3,33,0.3,lunch,120
+Green Moong / Moong Dal,Legume,Year-round,347,24.0,63.0,1.2,16.0,6.7,189,132,1246,15,2.7,5.0,0.38,0.08,159,4,25,0.3,lunch,120
+Horse Gram / Gahat,Legume,Year-round,321,22.0,57.0,0.5,5.3,7.0,74,287,800,10,2.9,2.0,0.32,0.04,45,3,29,0.1,lunch,120
+Kidney Beans / Rajma,Legume,Year-round,333,24.0,60.0,0.8,15.0,6.7,140,143,1406,24,2.8,3.0,0.4,0.05,130,3,29,0.1,lunch,120
+Mixed Sprouted Beans / Kwati,Legume,Year-round,130,9.0,22.0,0.7,6.0,3.5,55,40,280,12,1.4,6.0,0.18,0.04,80,3,26,0.1,lunch,200
+Spinach / Palungo,Vegetable,Year-round,23,2.9,3.6,0.4,2.2,2.7,79,99,558,79,0.5,28.0,0.2,0.14,194,3,15,0.1,any,250
+Mustard Greens / Rayo,Vegetable,Year-round,27,2.7,4.7,0.4,3.2,1.6,32,115,384,20,0.6,70.0,0.18,0.12,12,5,15,0.1,any,220
+Fenugreek Leaves / Methi,Vegetable,Year-round,49,4.4,6.0,0.9,3.9,3.2,37,395,770,67,0.9,27.0,0.32,0.04,57,3,25,0.2,lunch,200
+Potato,Vegetable,Year-round,77,2.0,17.0,0.1,2.2,0.8,23,12,425,6,0.3,20.0,0.3,0.01,15,2,78,0.0,any,250
+Sweet Potato / Sakharkhanda,Vegetable,Year-round,86,1.6,20.0,0.1,3.0,0.6,25,30,337,55,0.3,2.4,0.21,0.01,11,3,63,0.0,any,220
+Tomato,Vegetable,Year-round,18,0.9,3.9,0.2,1.2,0.3,11,10,237,5,0.2,14.0,0.08,0.0,15,1,30,0.0,any,250
+Cauliflower / Cauli,Vegetable,Year-round,25,1.9,5.0,0.3,2.0,0.4,15,22,299,30,0.3,48.0,0.18,0.03,57,2,15,0.1,any,220
+Pumpkin / Farsi,Vegetable,Year-round,26,1.0,6.5,0.1,0.5,0.8,12,21,340,1,0.3,9.0,0.06,0.0,16,1,75,0.0,any,220
+Bitter Gourd / Karela,Vegetable,Year-round,17,1.0,3.7,0.2,2.8,0.4,17,19,296,6,0.8,84.0,0.04,0.0,72,2,18,0.0,lunch,180
+Radish / Mula,Vegetable,Year-round,16,0.7,3.4,0.1,1.6,0.3,10,25,233,39,0.2,15.0,0.07,0.02,25,2,15,0.0,any,200
 Eggplant / Bhanta,Vegetable,Year-round,25,1.0,5.9,0.2,3.0,0.2,14,9,229,2,0.2,2.2,0.08,0.01,22,1,15,0.0,dinner,220
 Cabbage / Bandakopi,Vegetable,Year-round,25,1.3,5.8,0.1,2.5,0.5,12,40,170,18,0.2,36.6,0.12,0.02,43,2,10,0.0,any,220
-Green Beans / Simi,Vegetable,Year-round,31,1.8,7.0,0.1,2.7,1.0,25,37,211,6,0.2,12,0.14,0.03,33,2,15,0.0,lunch,200
-Colocasia / Taro / Karkalo,Vegetable,Year-round,112,1.5,27,0.2,4.1,0.6,33,43,591,11,0.2,4.5,0.28,0.01,22,4,56,0.0,dinner,180
-Yam / Tarul,Vegetable,Year-round,118,1.5,28,0.2,4.1,0.5,21,17,816,9,0.2,17.1,0.29,0.01,23,3,54,0.0,dinner,180
-Bamboo Shoot / Tama,Vegetable,Year-round,27,2.5,5.2,0.3,2.2,0.5,3,13,533,4,0.6,4,0.24,0.02,7,1,15,0.1,lunch,180
-Egg,Protein,Year-round,155,13,1.1,11,0,1.8,12,50,126,124,1.3,0,0.17,0.04,47,24,0,3.3,breakfast,160
-Chicken Boneless,Protein,Year-round,165,31,0,3.6,0,1.0,29,15,256,74,1.0,0,0.90,0.06,4,7,0,1.0,lunch,220
-Buffalo Meat,Protein,Year-round,131,26,0,2.4,0,3.1,21,5,318,55,5.0,0,0.40,0.08,7,8,0,0.9,dinner,180
-Catfish / Mahaseer,Protein,Year-round,105,18,0,3.0,0,0.9,23,20,358,50,0.7,0,0.20,0.50,15,35,0,0.7,dinner,180
-Rohu Fish,Protein,Year-round,97,17,0,2.7,0,1.0,25,50,300,60,0.8,0,0.30,0.45,12,35,0,0.6,dinner,180
-Paneer,Protein,Year-round,265,18,3.4,20,0,0.6,20,208,104,18,2.9,0,0.07,0.10,18,20,27,13.0,dinner,120
-Whole Milk,Protein,Year-round,61,3.2,4.8,3.3,0,0.1,10,113,150,43,0.4,0,0.04,0.07,5,16,31,1.9,breakfast,320
-Curd / Dahi,Protein,Year-round,61,3.5,4.7,3.3,0,0.1,12,121,155,46,0.6,0,0.06,0.10,7,20,36,2.1,breakfast,250
-Tofu,Protein,Year-round,76,8.0,1.9,4.8,0.3,1.6,30,350,121,7,1.0,0,0.10,0.30,27,15,15,0.7,dinner,150
-Mustard Oil,Healthy Fat,Year-round,884,0,0,100,0,0,0,0,0,0,0,0,0.00,5.90,0,0,0,7.0,any,20
-Ghee,Healthy Fat,Year-round,900,0.3,0,99,0,0,0,4,5,2,0.1,0,0.00,0.50,0,8,0,62.0,any,15
-Peanuts,Healthy Fat,Year-round,567,26,16,49,8.5,4.6,168,92,705,18,3.3,0,0.35,0.00,240,0,14,6.8,snack,60
-Walnuts,Healthy Fat,Year-round,654,15,14,65,6.7,2.9,158,98,441,2,3.1,1,0.54,9.08,98,3,15,6.1,snack,50
-Flaxseeds / Aalsi,Healthy Fat,Year-round,534,18,29,42,27,5.7,392,255,813,30,4.3,0.6,0.47,22.81,87,2,35,3.7,snack,35
-Sesame Seeds / Til,Healthy Fat,Year-round,573,17,23,50,12,14.6,351,975,468,11,7.8,0,0.79,0.30,97,34,35,7.0,snack,35
-Coconut Oil,Healthy Fat,Year-round,862,0,0,100,0,0,0,1,0,0,0,0,0.00,0.00,0,0,0,86.5,any,15
-Banana / Kera,Fruit,Year-round,89,1.1,23,0.3,2.6,0.3,27,5,358,1,0.2,9,0.37,0.03,20,3,51,0.1,breakfast,220
-Papaya / Mewa,Fruit,Year-round,43,0.5,11,0.3,1.7,0.3,21,20,182,8,0.1,62,0.04,0.00,37,2,60,0.1,breakfast,220
-Guava / Amba,Fruit,Aug–Nov,68,2.6,14,1.0,5.4,0.3,22,18,417,2,0.2,228,0.11,0.00,49,2,28,0.3,snack,180
-Mango / Aanp,Fruit,May–Aug,60,0.8,15,0.4,1.6,0.2,10,11,168,1,0.1,36,0.12,0.00,43,1,51,0.1,snack,220
-Lychee / Litchi,Fruit,May–Jun,66,0.8,17,0.4,1.3,0.3,10,5,171,1,0.1,72,0.10,0.00,14,1,57,0.1,snack,180
-Jackfruit / Rukh Katar,Fruit,Jun–Aug,95,1.7,23,0.6,1.5,0.2,37,24,448,2,0.1,14,0.33,0.01,24,2,50,0.1,snack,220
-Pineapple / Bhui Katar,Fruit,Apr–Jun,50,0.5,13,0.1,1.4,0.3,12,13,109,1,0.1,48,0.11,0.00,18,1,59,0.0,snack,220
-Watermelon / Tarbuja,Fruit,Apr–Jul,30,0.6,7.6,0.2,0.2,0.2,10,7,112,1,0.1,8,0.05,0.00,3,1,72,0.0,snack,250
-Orange / Suntala,Fruit,Nov–Feb,47,0.9,12,0.1,2.4,0.1,10,40,181,0,0.1,53,0.06,0.00,30,1,43,0.0,snack,220
-Mandarin / Junar,Fruit,Dec–Feb,53,0.8,13,0.3,1.8,0.2,12,37,166,2,0.1,27,0.08,0.00,16,1,40,0.0,snack,220
-Pomelo / Bhogate,Fruit,Nov–Feb,38,0.8,9.6,0.1,1.0,0.2,16,4,216,1,0.1,61,0.04,0.00,10,1,25,0.0,snack,220
-Apple / Syau,Fruit,Aug–Nov,52,0.3,14,0.2,2.4,0.1,5,6,107,1,0.1,5,0.04,0.00,3,1,36,0.0,snack,220
-Pear / Naspati,Fruit,Aug–Oct,57,0.4,15,0.1,3.1,0.1,7,9,116,1,0.1,4,0.03,0.00,7,1,38,0.0,snack,220
-Plum / Aarukhado,Fruit,Jun–Aug,46,0.7,11,0.3,1.4,0.2,5,6,157,0,0.1,10,0.03,0.00,5,1,40,0.0,snack,200
-Peach / Aaru,Fruit,Jun–Aug,39,0.9,10,0.3,1.5,0.1,9,6,190,0,0.1,7,0.03,0.00,4,1,42,0.0,snack,200
-Strawberry / Strawberry,Fruit,Mar–May,32,0.7,7.7,0.3,2.0,0.4,13,16,153,1,0.1,59,0.05,0.00,24,1,41,0.0,snack,180
-Mulberry / Kimbu,Fruit,Apr–Jun,43,1.4,9.8,0.4,1.9,1.9,18,39,194,10,0.1,36,0.05,0.00,6,1,40,0.1,snack,180
-Fig / Anjir,Fruit,Aug–Oct,74,0.8,19,0.3,2.9,0.4,17,35,232,1,0.2,2,0.11,0.00,6,1,61,0.1,snack,180
-Persimmon / Haluwabed,Fruit,Oct–Dec,70,0.6,19,0.2,3.6,0.2,9,8,161,1,0.1,7,0.10,0.00,8,1,50,0.0,snack,180
-Avocado,Fruit,Jun–Sep,160,2.0,9.0,15,6.7,0.6,29,12,485,7,0.6,10,0.26,0.11,81,7,15,2.1,snack,150
-Kiwi,Fruit,Nov–Jan,61,1.1,15,0.5,3.0,0.3,17,34,312,3,0.1,93,0.06,0.04,25,1,52,0.0,snack,180
-Pomegranate / Anar,Fruit,Sep–Nov,83,1.7,19,1.2,4.0,0.3,12,10,236,3,0.3,10,0.08,0.00,38,1,35,0.1,snack,180
-Grapes / Angur,Fruit,Aug–Oct,69,0.7,18,0.2,0.9,0.1,11,10,191,2,0.1,4,0.09,0.00,2,1,46,0.1,snack,220
-Lemon / Kagati,Fruit,Year-round,29,1.1,9.3,0.3,2.8,0.6,8,26,138,2,0.1,53,0.08,0.02,11,1,20,0.0,snack,120
-Amla / Aanwala,Fruit,Oct–Feb,44,0.9,10,0.6,4.3,1.2,10,25,198,1,0.1,478,0.08,0.02,14,1,25,0.1,snack,120
-Bel Fruit,Fruit,Apr–Jun,137,1.8,32,0.2,0.8,0.2,6,85,600,7,0.2,60,0.07,0.01,8,2,45,0.0,snack,150
-Lapsi / Nepali Hog Plum,Fruit,Sep–Nov,49,0.5,12,0.3,2.1,0.4,8,15,220,3,0.1,20,0.07,0.01,10,1,35,0.0,snack,150
-Rhododendron / Lali Gurans,Fruit,Mar–Apr,52,0.4,13,0.1,1.8,0.5,12,25,110,2,0.1,18,0.04,0.01,8,1,30,0.0,snack,120
-Turmeric / Besar,Spice,Year-round,354,8,65,10,21,41,193,183,2525,38,4.4,26,1.80,0.48,39,6,10,3.1,any,10
-Ginger / Aduwa,Spice,Year-round,80,1.8,18,0.8,2.0,0.6,43,16,415,13,0.3,5,0.16,0.03,11,2,10,0.2,any,20
-Garlic / Lasun,Spice,Year-round,149,6.4,33,0.5,2.1,1.7,25,181,401,17,1.2,31,1.24,0.02,3,1,10,0.1,any,15
-Cumin / Jeera,Spice,Year-round,375,18,44,22,11,66,366,931,1788,168,4.8,8,0.44,0.31,10,2,10,1.5,any,10
-Fenugreek Seeds / Methi Dana,Spice,Year-round,323,23,58,6.4,25,34,191,176,770,67,2.5,3,0.60,0.09,57,3,10,1.5,any,15
-Coriander / Dhaniya,Spice,Year-round,298,12,55,18,42,16,330,709,1267,35,4.7,21,0.15,0.14,62,2,10,1.0,any,15
-Cinnamon / Dalchini,Spice,Year-round,247,4,81,1.2,53,8.3,60,1002,431,10,1.8,3.8,0.16,0.07,6,2,10,0.3,any,10
+Green Beans / Simi,Vegetable,Year-round,31,1.8,7.0,0.1,2.7,1.0,25,37,211,6,0.2,12.0,0.14,0.03,33,2,15,0.0,lunch,200
+Colocasia / Taro / Karkalo,Vegetable,Year-round,112,1.5,27.0,0.2,4.1,0.6,33,43,591,11,0.2,4.5,0.28,0.01,22,4,56,0.0,dinner,180
+Yam / Tarul,Vegetable,Year-round,118,1.5,28.0,0.2,4.1,0.5,21,17,816,9,0.2,17.1,0.29,0.01,23,3,54,0.0,dinner,180
+Bamboo Shoot / Tama,Vegetable,Year-round,27,2.5,5.2,0.3,2.2,0.5,3,13,533,4,0.6,4.0,0.24,0.02,7,1,15,0.1,lunch,180
+Egg,Protein,Year-round,155,13.0,1.1,11.0,0.0,1.8,12,50,126,124,1.3,0.0,0.17,0.04,47,24,0,3.3,breakfast,160
+Chicken Boneless,Protein,Year-round,165,31.0,0.0,3.6,0.0,1.0,29,15,256,74,1.0,0.0,0.9,0.06,4,7,0,1.0,lunch,220
+Buffalo Meat,Protein,Year-round,131,26.0,0.0,2.4,0.0,3.1,21,5,318,55,5.0,0.0,0.4,0.08,7,8,0,0.9,dinner,180
+Catfish / Mahaseer,Protein,Year-round,105,18.0,0.0,3.0,0.0,0.9,23,20,358,50,0.7,0.0,0.2,0.5,15,35,0,0.7,dinner,180
+Rohu Fish,Protein,Year-round,97,17.0,0.0,2.7,0.0,1.0,25,50,300,60,0.8,0.0,0.3,0.45,12,35,0,0.6,dinner,180
+Paneer,Protein,Year-round,265,18.0,3.4,20.0,0.0,0.6,20,208,104,18,2.9,0.0,0.07,0.1,18,20,27,13.0,dinner,120
+Whole Milk,Protein,Year-round,61,3.2,4.8,3.3,0.0,0.1,10,113,150,43,0.4,0.0,0.04,0.07,5,16,31,1.9,breakfast,320
+Curd / Dahi,Protein,Year-round,61,3.5,4.7,3.3,0.0,0.1,12,121,155,46,0.6,0.0,0.06,0.1,7,20,36,2.1,breakfast,250
+Tofu,Protein,Year-round,76,8.0,1.9,4.8,0.3,1.6,30,350,121,7,1.0,0.0,0.1,0.3,27,15,15,0.7,dinner,150
+Mustard Oil,Healthy Fat,Year-round,884,0.0,0.0,100.0,0.0,0.0,0,0,0,0,0.0,0.0,0.0,5.9,0,0,0,7.0,any,20
+Ghee,Healthy Fat,Year-round,900,0.3,0.0,99.0,0.0,0.0,0,4,5,2,0.1,0.0,0.0,0.5,0,8,0,62.0,any,15
+Peanuts,Healthy Fat,Year-round,567,26.0,16.0,49.0,8.5,4.6,168,92,705,18,3.3,0.0,0.35,0.0,240,0,14,6.8,snack,60
+Walnuts,Healthy Fat,Year-round,654,15.0,14.0,65.0,6.7,2.9,158,98,441,2,3.1,1.0,0.54,9.08,98,3,15,6.1,snack,50
+Flaxseeds / Aalsi,Healthy Fat,Year-round,534,18.0,29.0,42.0,27.0,5.7,392,255,813,30,4.3,0.6,0.47,22.81,87,2,35,3.7,snack,35
+Sesame Seeds / Til,Healthy Fat,Year-round,573,17.0,23.0,50.0,12.0,14.6,351,975,468,11,7.8,0.0,0.79,0.3,97,34,35,7.0,snack,35
+Coconut Oil,Healthy Fat,Year-round,862,0.0,0.0,100.0,0.0,0.0,0,1,0,0,0.0,0.0,0.0,0.0,0,0,0,86.5,any,15
+Banana / Kera,Fruit,Year-round,89,1.1,23.0,0.3,2.6,0.3,27,5,358,1,0.2,9.0,0.37,0.03,20,3,51,0.1,breakfast,220
+Papaya / Mewa,Fruit,Year-round,43,0.5,11.0,0.3,1.7,0.3,21,20,182,8,0.1,62.0,0.04,0.0,37,2,60,0.1,breakfast,220
+Guava / Amba,Fruit,Aug–Nov,68,2.6,14.0,1.0,5.4,0.3,22,18,417,2,0.2,228.0,0.11,0.0,49,2,28,0.3,snack,180
+Mango / Aanp,Fruit,May–Aug,60,0.8,15.0,0.4,1.6,0.2,10,11,168,1,0.1,36.0,0.12,0.0,43,1,51,0.1,snack,220
+Lychee / Litchi,Fruit,May–Jun,66,0.8,17.0,0.4,1.3,0.3,10,5,171,1,0.1,72.0,0.1,0.0,14,1,57,0.1,snack,180
+Jackfruit / Rukh Katar,Fruit,Jun–Aug,95,1.7,23.0,0.6,1.5,0.2,37,24,448,2,0.1,14.0,0.33,0.01,24,2,50,0.1,snack,220
+Pineapple / Bhui Katar,Fruit,Apr–Jun,50,0.5,13.0,0.1,1.4,0.3,12,13,109,1,0.1,48.0,0.11,0.0,18,1,59,0.0,snack,220
+Watermelon / Tarbuja,Fruit,Apr–Jul,30,0.6,7.6,0.2,0.2,0.2,10,7,112,1,0.1,8.0,0.05,0.0,3,1,72,0.0,snack,250
+Orange / Suntala,Fruit,Nov–Feb,47,0.9,12.0,0.1,2.4,0.1,10,40,181,0,0.1,53.0,0.06,0.0,30,1,43,0.0,snack,220
+Mandarin / Junar,Fruit,Dec–Feb,53,0.8,13.0,0.3,1.8,0.2,12,37,166,2,0.1,27.0,0.08,0.0,16,1,40,0.0,snack,220
+Pomelo / Bhogate,Fruit,Nov–Feb,38,0.8,9.6,0.1,1.0,0.2,16,4,216,1,0.1,61.0,0.04,0.0,10,1,25,0.0,snack,220
+Apple / Syau,Fruit,Aug–Nov,52,0.3,14.0,0.2,2.4,0.1,5,6,107,1,0.1,5.0,0.04,0.0,3,1,36,0.0,snack,220
+Pear / Naspati,Fruit,Aug–Oct,57,0.4,15.0,0.1,3.1,0.1,7,9,116,1,0.1,4.0,0.03,0.0,7,1,38,0.0,snack,220
+Plum / Aarukhado,Fruit,Jun–Aug,46,0.7,11.0,0.3,1.4,0.2,5,6,157,0,0.1,10.0,0.03,0.0,5,1,40,0.0,snack,200
+Peach / Aaru,Fruit,Jun–Aug,39,0.9,10.0,0.3,1.5,0.1,9,6,190,0,0.1,7.0,0.03,0.0,4,1,42,0.0,snack,200
+Strawberry / Strawberry,Fruit,Mar–May,32,0.7,7.7,0.3,2.0,0.4,13,16,153,1,0.1,59.0,0.05,0.0,24,1,41,0.0,snack,180
+Mulberry / Kimbu,Fruit,Apr–Jun,43,1.4,9.8,0.4,1.9,1.9,18,39,194,10,0.1,36.0,0.05,0.0,6,1,40,0.1,snack,180
+Fig / Anjir,Fruit,Aug–Oct,74,0.8,19.0,0.3,2.9,0.4,17,35,232,1,0.2,2.0,0.11,0.0,6,1,61,0.1,snack,180
+Persimmon / Haluwabed,Fruit,Oct–Dec,70,0.6,19.0,0.2,3.6,0.2,9,8,161,1,0.1,7.0,0.1,0.0,8,1,50,0.0,snack,180
+Avocado,Fruit,Jun–Sep,160,2.0,9.0,15.0,6.7,0.6,29,12,485,7,0.6,10.0,0.26,0.11,81,7,15,2.1,snack,150
+Kiwi,Fruit,Nov–Jan,61,1.1,15.0,0.5,3.0,0.3,17,34,312,3,0.1,93.0,0.06,0.04,25,1,52,0.0,snack,180
+Pomegranate / Anar,Fruit,Sep–Nov,83,1.7,19.0,1.2,4.0,0.3,12,10,236,3,0.3,10.0,0.08,0.0,38,1,35,0.1,snack,180
+Grapes / Angur,Fruit,Aug–Oct,69,0.7,18.0,0.2,0.9,0.1,11,10,191,2,0.1,4.0,0.09,0.0,2,1,46,0.1,snack,220
+Lemon / Kagati,Fruit,Year-round,29,1.1,9.3,0.3,2.8,0.6,8,26,138,2,0.1,53.0,0.08,0.02,11,1,20,0.0,snack,120
+Amla / Aanwala,Fruit,Oct–Feb,44,0.9,10.0,0.6,4.3,1.2,10,25,198,1,0.1,478.0,0.08,0.02,14,1,25,0.1,snack,120
+Bel Fruit,Fruit,Apr–Jun,137,1.8,32.0,0.2,0.8,0.2,6,85,600,7,0.2,60.0,0.07,0.01,8,2,45,0.0,snack,150
+Lapsi / Nepali Hog Plum,Fruit,Sep–Nov,49,0.5,12.0,0.3,2.1,0.4,8,15,220,3,0.1,20.0,0.07,0.01,10,1,35,0.0,snack,150
+Rhododendron / Lali Gurans,Fruit,Mar–Apr,52,0.4,13.0,0.1,1.8,0.5,12,25,110,2,0.1,18.0,0.04,0.01,8,1,30,0.0,snack,120
+Turmeric / Besar,Spice,Year-round,354,8.0,65.0,10.0,21.0,41.0,193,183,2525,38,4.4,26.0,1.8,0.48,39,6,10,3.1,any,10
+Ginger / Aduwa,Spice,Year-round,80,1.8,18.0,0.8,2.0,0.6,43,16,415,13,0.3,5.0,0.16,0.03,11,2,10,0.2,any,20
+Garlic / Lasun,Spice,Year-round,149,6.4,33.0,0.5,2.1,1.7,25,181,401,17,1.2,31.0,1.24,0.02,3,1,10,0.1,any,15
+Cumin / Jeera,Spice,Year-round,375,18.0,44.0,22.0,11.0,66.0,366,931,1788,168,4.8,8.0,0.44,0.31,10,2,10,1.5,any,10
+Fenugreek Seeds / Methi Dana,Spice,Year-round,323,23.0,58.0,6.4,25.0,34.0,191,176,770,67,2.5,3.0,0.6,0.09,57,3,10,1.5,any,15
+Coriander / Dhaniya,Spice,Year-round,298,12.0,55.0,18.0,42.0,16.0,330,709,1267,35,4.7,21.0,0.15,0.14,62,2,10,1.0,any,15
+Cinnamon / Dalchini,Spice,Year-round,247,4.0,81.0,1.2,53.0,8.3,60,1002,431,10,1.8,3.8,0.16,0.07,6,2,10,0.3,any,10

@@ -55,6 +55,58 @@ def build_health_notes(profile: dict, requirements: dict, solution_df: pd.DataFr
     return notes
 
 
+def build_avoid_and_recommendations(profile: dict, available_foods: pd.DataFrame) -> tuple[list[str], list[str]]:
+    avoid = []
+    recommend = []
+
+    foods = available_foods.set_index("Food") if not available_foods.empty else pd.DataFrame()
+
+    if profile.get("blood_sugar") == "diabetic":
+        avoid.extend(_food_reason_lines(foods, ["White Rice", "Potato", "Pumpkin / Farsi"], "limit because diabetes needs lower-GI, higher-fiber carbohydrate choices"))
+        recommend.extend(_food_reason_lines(foods, ["Brown Rice", "Barley", "Green Moong / Moong Dal", "Chickpeas / Chana"], "prefer because they support steadier blood sugar control"))
+    elif profile.get("blood_sugar") == "pre_diabetic":
+        avoid.extend(_food_reason_lines(foods, ["White Rice", "Beaten Rice / Chiura"], "keep moderate because pre-diabetic settings tighten glycemic load"))
+        recommend.extend(_food_reason_lines(foods, ["Brown Rice", "Buckwheat / Fapar", "Red Lentils / Masoor"], "are better carbohydrate picks here"))
+
+    if profile.get("cholesterol") in {"borderline", "high_chol"}:
+        avoid.extend(_food_reason_lines(foods, ["Ghee", "Paneer", "Coconut Oil"], "limit because saturated fat is more restricted in this profile"))
+        recommend.extend(_food_reason_lines(foods, ["Walnuts", "Flaxseeds / Aalsi", "Rohu Fish", "Catfish / Mahaseer"], "are better fats for cholesterol-conscious planning"))
+
+    if profile.get("blood_pressure") == "hypertension":
+        avoid.extend(_food_reason_lines(foods, ["Ghee"], "keep low because this plan prioritizes heart-friendly choices and sodium control"))
+        recommend.extend(_food_reason_lines(foods, ["Spinach / Palungo", "Banana / Kera", "Mustard Greens / Rayo"], "help support potassium intake"))
+    elif profile.get("blood_pressure") == "hypotension":
+        recommend.extend(_food_reason_lines(foods, ["Curd / Dahi", "Tomato"], "can be paired with adequate fluids and balanced sodium intake"))
+
+    if profile.get("thyroid") == "hypothyroid":
+        avoid.extend(_food_reason_lines(foods, ["Cabbage / Bandakopi", "Cauliflower / Cauli", "Mustard Greens / Rayo"], "should not be overused raw in hypothyroid-focused planning"))
+        recommend.extend(_food_reason_lines(foods, ["Rohu Fish", "Curd / Dahi", "Egg"], "help with iodine, zinc, or protein support"))
+    elif profile.get("thyroid") == "hyperthyroid":
+        recommend.extend(_food_reason_lines(foods, ["Whole Milk", "Curd / Dahi", "Paneer"], "can help support calcium and extra energy needs"))
+
+    if profile.get("mental_state") == "stress":
+        recommend.extend(_food_reason_lines(foods, ["Spinach / Palungo", "Walnuts", "Amla / Aanwala"], "fit the stress-support focus on magnesium, omega-3, and vitamin C"))
+    elif profile.get("mental_state") == "low_energy":
+        recommend.extend(_food_reason_lines(foods, ["Red Lentils / Masoor", "Chicken Boneless", "Banana / Kera"], "fit the low-energy focus on iron, protein, and vitamin B6"))
+    elif profile.get("mental_state") == "low_mood":
+        recommend.extend(_food_reason_lines(foods, ["Walnuts", "Curd / Dahi", "Chickpeas / Chana"], "fit the low-mood focus on omega-3, gut support, and zinc"))
+
+    if profile.get("reproductive_state") == "pregnancy":
+        recommend.extend(_food_reason_lines(foods, ["Spinach / Palungo", "Red Lentils / Masoor", "Curd / Dahi"], "fit the pregnancy focus on folate, iron, and calcium"))
+    elif profile.get("reproductive_state") == "breastfeeding":
+        recommend.extend(_food_reason_lines(foods, ["Whole Milk", "Curd / Dahi", "Chickpeas / Chana"], "fit breastfeeding energy and calcium support"))
+    elif profile.get("cycle_phase") == "menstruation":
+        recommend.extend(_food_reason_lines(foods, ["Red Lentils / Masoor", "Spinach / Palungo", "Amla / Aanwala"], "fit menstruation-focused iron and vitamin C support"))
+
+    if profile.get("allergies"):
+        for allergy in profile["allergies"]:
+            avoid.append(f"Avoid foods linked to your {allergy.lower()} allergy setting.")
+
+    avoid = list(dict.fromkeys(avoid))
+    recommend = [line for line in list(dict.fromkeys(recommend)) if line not in avoid]
+    return avoid, recommend
+
+
 def build_export_frames(solution_df: pd.DataFrame, meal_plan: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
     meal_rows = []
     for meal_name, meal_df in meal_plan.items():
@@ -70,3 +122,11 @@ def _status_flag(row: pd.Series) -> str:
     if row["Type"] == "target":
         return "OK" if abs(row["Achieved"] - row["Target"]) <= 0.1 * row["Target"] else "Off"
     return "OK" if row["Achieved"] >= row["Target"] else "Low"
+
+
+def _food_reason_lines(foods: pd.DataFrame, food_names: list[str], reason: str) -> list[str]:
+    if isinstance(foods, pd.DataFrame) and not foods.empty:
+        present = [food for food in food_names if food in foods.index]
+    else:
+        present = []
+    return [f"{food}: {reason}." for food in present]
