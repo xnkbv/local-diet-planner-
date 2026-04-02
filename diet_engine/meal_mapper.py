@@ -11,11 +11,12 @@ MEAL_LABELS = {"breakfast": "Breakfast", "lunch": "Lunch", "dinner": "Dinner"}
 def map_ingredients_to_dishes(solution_df: pd.DataFrame, available_foods: pd.DataFrame) -> dict[str, pd.DataFrame]:
     dishes = dict(DISHES)
     dishes["Seasonal Fruit Snack"] = build_dynamic_seasonal_snack(available_foods)
-    remaining = solution_df.set_index("Food")["Grams"].to_dict()
     nutrient_map = solution_df.set_index("Food")[["Calories", "Protein", "Grams"]]
+    meal_buckets = _build_meal_buckets(solution_df)
 
     results = {}
     for meal in MEAL_ORDER:
+        remaining = dict(meal_buckets[meal])
         rows = []
         candidates = _candidate_dishes_for_meal(dishes, meal)
         while True:
@@ -119,17 +120,12 @@ def _build_dish_row(name: str, ingredients: dict, scale: float, nutrient_map: pd
 
 
 def _leftover_rows(meal: str, remaining: dict, solution_df: pd.DataFrame) -> dict | None:
-    if meal in {"breakfast", "dinner"}:
-        meal_candidates = solution_df[solution_df["MealTag"].isin([meal, "any", "snack"])]
-    else:
-        meal_candidates = solution_df[solution_df["MealTag"].isin([meal, "any"])]
-
     leftover_foods = []
     calories = 0.0
     protein = 0.0
     grams = 0.0
     ingredient_map = {}
-    for _, row in meal_candidates.iterrows():
+    for _, row in solution_df.iterrows():
         remaining_grams = round(remaining.get(row["Food"], 0), 1)
         if remaining_grams <= 1:
             continue
@@ -149,3 +145,24 @@ def _leftover_rows(meal: str, remaining: dict, solution_df: pd.DataFrame) -> dic
         "Ingredients": ", ".join(leftover_foods),
         "ingredient_map": ingredient_map,
     }
+
+
+def _build_meal_buckets(solution_df: pd.DataFrame) -> dict[str, dict[str, float]]:
+    buckets = {meal: {} for meal in MEAL_ORDER}
+    for _, row in solution_df.iterrows():
+        grams = float(row["Grams"])
+        tag = row["MealTag"]
+        if tag == "breakfast":
+            buckets["breakfast"][row["Food"]] = grams
+        elif tag == "lunch":
+            buckets["lunch"][row["Food"]] = grams
+        elif tag == "dinner":
+            buckets["dinner"][row["Food"]] = grams
+        elif tag == "snack":
+            buckets["breakfast"][row["Food"]] = grams * 0.5
+            buckets["dinner"][row["Food"]] = grams * 0.5
+        else:
+            buckets["breakfast"][row["Food"]] = grams * 0.25
+            buckets["lunch"][row["Food"]] = grams * 0.5
+            buckets["dinner"][row["Food"]] = grams * 0.25
+    return buckets
