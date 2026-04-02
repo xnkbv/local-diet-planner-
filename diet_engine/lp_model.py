@@ -44,7 +44,7 @@ def build_lp_model(available_foods: pd.DataFrame, requirements: dict) -> tuple[p
             cat="Continuous",
         )
 
-    references = {"Protein": max(requirements["protein_min"], 1)}
+    references = {"Protein": max(requirements["protein_min"], 1), "Fiber": max(requirements["fiber_min"], 1)}
     references.update(requirements["nutrient_targets"])
     objective = pulp.lpSum(
         requirements["weights"][nutrient] / references[nutrient] * per_gram_index.loc[food, nutrient] * variables[food]
