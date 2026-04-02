@@ -59,6 +59,33 @@ def render_meal_section(meal_name: str, meal_df: pd.DataFrame, ingredient_lines:
         st.caption("Ingredients: " + " | ".join(ingredient_lines))
 
 
+def build_active_condition_summary(profile: dict) -> list[str]:
+    items = []
+    if profile["gender"] == "female":
+        items.append("Female profile")
+    if profile.get("cycle_phase"):
+        items.append(f"Cycle: {profile['cycle_phase'].title()}")
+    if profile.get("reproductive_state") == "pregnancy":
+        items.append("Pregnancy")
+    elif profile.get("reproductive_state") == "breastfeeding":
+        items.append("Breastfeeding")
+    if profile.get("blood_sugar") != "normal":
+        items.append(f"Blood sugar: {profile['blood_sugar'].replace('_', ' ').title()}")
+    if profile.get("blood_pressure") != "normal":
+        items.append(f"Blood pressure: {profile['blood_pressure'].replace('_', ' ').title()}")
+    if profile.get("cholesterol") != "normal":
+        items.append(f"Cholesterol: {profile['cholesterol'].replace('_', ' ').title()}")
+    if profile.get("thyroid") != "normal":
+        items.append(f"Thyroid: {profile['thyroid'].title()}")
+    if profile.get("mental_state"):
+        items.append(f"Mental state: {profile['mental_state'].replace('_', ' ').title()}")
+    if profile.get("allergies"):
+        items.append("Allergies: " + ", ".join(profile["allergies"]))
+    items.append(f"Goal: {profile['goal'].title()}")
+    items.append(f"Activity: {profile['activity_level'].title()}")
+    return items
+
+
 save_food_dataset(DATA_PATH)
 food_df = load_food_data()
 
@@ -79,6 +106,18 @@ st.markdown(
     }
     .hero h1 { margin: 0; color: #213321; }
     .hero p { margin: 0.5rem 0 0; color: #526552; }
+    .condition-strip {
+        background: #213321;
+        color: #f5f7f2;
+        border-radius: 18px;
+        padding: 0.9rem 1rem;
+        margin: 0.6rem 0 1rem;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+    .condition-strip strong,
+    .condition-strip span {
+        color: #f5f7f2 !important;
+    }
     h1, h2, h3, h4, h5, h6, p, label, div, span {
         color: #1f2a1f;
     }
@@ -116,6 +155,17 @@ st.markdown(
     [data-testid="stSidebar"] button[kind="primary"] {
         color: #10131a !important;
         font-weight: 700;
+    }
+    .stDownloadButton button,
+    .stButton button {
+        color: #10131a !important;
+        font-weight: 700 !important;
+    }
+    .stDownloadButton button p,
+    .stDownloadButton button span,
+    .stButton button p,
+    .stButton button span {
+        color: #10131a !important;
     }
     div[role="listbox"] *,
     ul[role="listbox"] *,
@@ -227,6 +277,11 @@ if generate:
             st.error(str(exc))
         else:
             st.markdown("## YOUR PERSONALIZED NEPALI DIET PLAN")
+            condition_summary = " | ".join(build_active_condition_summary(profile))
+            st.markdown(
+                f"<div class='condition-strip'><strong>Active Profile Context:</strong> <span>{condition_summary}</span></div>",
+                unsafe_allow_html=True,
+            )
             st.info(f"{requirements['caution']} Target calories: {requirements['calorie_target']:.0f} kcal")
             if requirements["profile_note"]:
                 st.warning(requirements["profile_note"])
